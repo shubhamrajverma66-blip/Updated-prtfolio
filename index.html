@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubham Raj — Advocate Portfolio &amp; Legal Dossier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Classic Supreme Court Lawyer Palette: Gown Black + Band White + Judicial Burgundy + Muted Gold */
+      --bg: #0A0A0C;
+      --bg-alt: #111013;
+      --surface: #161418;
+      --surface-glass: rgba(10, 10, 12, 0.86);
+      --text: #FAFAFA;
+      --muted: #B8B2AA;
+      --brass: #C5A059;
+      --brass-bright: #E2C47F;
+      --burgundy: #7D2030;
+      --brass-soft: rgba(125, 32, 48, 0.22);
+      --border: rgba(197, 160, 89, 0.28);
+      --border-soft: rgba(250, 250, 250, 0.12);
+      --shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      --serif: 'Libre Baskerville', Georgia, serif;
+      --display: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    html.parchment {
+      --bg: #F9F8F6;
+      --bg-alt: #EFECE6;
+      --surface: #FFFFFF;
+      --surface-glass: rgba(249, 248, 246, 0.90);
+      --text: #111113;
+      --muted: #4E4A47;
+      --brass: #7D2030;
+      --brass-bright: #5E1522;
+      --burgundy: #7D2030;
+      --brass-soft: rgba(125, 32, 48, 0.10);
+      --border: rgba(125, 32, 48, 0.28);
+      --border-soft: rgba(17, 17, 19, 0.13);
+      --shadow: 0 20px 55px rgba(22, 34, 29, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: var(--sans); transition: background 0.45s ease, color 0.45s ease; }
+    body { background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+    /* ===== SPLIT-CURTAIN PRELOADER ===== */
+    #curtain-loader {
+      position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .curtain {
+      position: fixed; top: 0; bottom: 0; width: 50.5%;
+      background: #09080A;
+      transition: transform 0.9s cubic-bezier(.77,0,.18,1);
+      z-index: 9998;
+    }
+    .curtain.left { left: 0; border-right: 1px solid rgba(201,164,92,0.3); }
+    .curtain.right { right: 0; border-left: 1px solid rgba(201,164,92,0.3); }
+    #curtain-loader.open .curtain.left { transform: translateX(-100%); }
+    #curtain-loader.open .curtain.right { transform: translateX(100%); }
+    .loader-seal {
+      position: relative; z-index: 9999; text-align: center;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    #curtain-loader.open .loader-seal { opacity: 0; transform: scale(0.85); }
+    .seal-ring {
+      width: 78px; height: 78px; border-radius: 50%;
+      border: 1px solid var(--brass); margin: 0 auto 14px;
+      display: grid; place-items: center;
+      font-family: var(--display); font-size: 28px; font-weight: 700; color: var(--brass);
+      box-shadow: 0 0 32px rgba(201,164,92,0.28);
+      animation: sealSpin 2.5s ease-in-out infinite;
+    }
+    @keyframes sealSpin {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* ===== SCROLL PROGRESS ===== */
+    #progressLine {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+      background: linear-gradient(90deg, var(--brass), var(--brass-bright));
+      z-index: 500;
+    }
+
+    /* ===== STICKY HEADER ===== */
+    header.nav {
+      position: fixed; top: 0; left: 0; right: 0; height: 70px; z-index: 200;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-soft);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+    .nav-inner {
+      max-width: 1320px; height: 100%; margin: 0 auto;
+      padding: 0 clamp(16px, 3.5vw, 40px);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand-crest {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--brass); display: grid; place-items: center;
+      font-family: var(--display); font-size: 15px; font-weight: 700; color: var(--brass);
+      background: var(--brass-soft);
+    }
+    .brand-title { font-family: var(--serif); font-size: 14px; font-weight: 700; letter-spacing: 0.04em; }
+    .brand-sub { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; color: var(--brass); text-transform: uppercase; }
+
+    nav.links { display: flex; align-items: center; gap: 24px; }
+    nav.links a {
+      font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; position: relative; padding: 4px 0;
+      transition: color 0.25s ease;
+    }
+    nav.links a:hover, nav.links a.active { color: var(--brass-bright); }
+    nav.links a::after {
+      content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 1px;
+      background: var(--brass); transition: width 0.28s ease;
+    }
+    nav.links a.active::after, nav.links a:hover::after { width: 100%; }
+    @media (max-width: 820px) { nav.links { display: none; } }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .theme-btn {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: transparent; color: var(--text); cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .theme-btn:hover { border-color: var(--brass); background: var(--brass-soft); }
+
+    /* ===== SHARED BUTTONS & SECTIONS ===== */
+    .btn-brass, .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 12px 22px; border-radius: 4px; text-decoration: none; cursor: pointer; font-weight: 600;
+      transition: all 0.28s cubic-bezier(.22,1,.36,1);
+    }
+    .btn-brass {
+      background: var(--brass); color: #0A0A0C; border: 1px solid var(--brass);
+    }
+    html.parchment .btn-brass { color: #FFFFFF; }
+    .btn-brass:hover { background: var(--brass-bright); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(201,164,92,0.28); }
+    .btn-outline {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--brass); color: var(--brass-bright); background: var(--brass-soft); }
+
+    .container { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 3.5vw, 40px); }
+    section.band { padding: clamp(72px, 8vw, 112px) 0; position: relative; }
+    section.band.alt { background: var(--bg-alt); border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); }
+
+    .sec-eyebrow {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--brass); display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    }
+    .sec-eyebrow::before { content: '§'; font-size: 14px; }
+    .sec-heading {
+      font-family: var(--display); font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+      font-weight: 600; line-height: 1.04; letter-spacing: -0.01em;
+    }
+    .sec-heading em { color: var(--brass); font-style: italic; font-weight: 400; }
+    .sec-lead { font-size: 15px; color: var(--muted); max-width: 62ch; margin-top: 12px; }
+
+    /* ===== HERO: ADVOCATE CHAMBERS ===== */
+    #hero {
+      min-height: 100vh;
+      padding: 112px 0 68px;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(ellipse 60% 60% at 80% 35%, rgba(201,164,92,0.12), transparent 65%),
+        radial-gradient(ellipse 50% 50% at 15% 85%, rgba(201,164,92,0.06), transparent 65%);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.18fr 0.82fr;
+      gap: clamp(28px, 5vw, 68px); align-items: center;
+    }
+    @media (max-width: 940px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    .hero-maxim {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 7px 14px; border: 1px solid var(--border); border-radius: 4px;
+      background: var(--brass-soft); margin-bottom: 22px;
+      font-family: var(--display); font-style: italic; font-size: 15px; color: var(--brass-bright);
+    }
+    .hero-title {
+      font-family: var(--display);
+      font-size: clamp(3rem, 6.4vw, 5.4rem);
+      font-weight: 600; line-height: 0.96; letter-spacing: -0.015em;
+    }
+    .hero-title em { color: var(--brass); font-style: italic; font-weight: 400; display: block; }
+    .hero-sub {
+      font-size: 15.5px; color: var(--muted); max-width: 56ch; margin: 22px 0 28px; line-height: 1.68;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      padding-top: 24px; border-top: 1px solid var(--border-soft);
+    }
+    @media (max-width: 560px) { .hero-stats { grid-template-columns: repeat(2, 1fr); } }
+    .h-stat-num { font-family: var(--display); font-size: 2.35rem; font-weight: 600; color: var(--brass); line-height: 1; }
+    .h-stat-lbl { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+
+    /* Hero 3D Tilt Portrait Card (uncropped natural portrait ratio!) */
+    .hero-visual { perspective: 1000px; }
+    .portrait-card {
+      position: relative; border-radius: 8px; overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease-out;
+      transform-style: preserve-3d;
+    }
+    .portrait-img-box {
+      width: 100%; aspect-ratio: 3 / 4;
+      overflow: hidden; border-radius: 4px; background: #0D0C0F;
+    }
+    .portrait-img-box img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center 16%;
+      display: block;
+    }
+    .portrait-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 12px; font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+    }
+    .portrait-footer strong { color: var(--brass-bright); font-weight: 500; }
+
+    /* ===== MARQUEE ===== */
+    .marquee {
+      overflow: hidden; background: var(--brass); color: #0A0A0C;
+      padding: 13px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .marquee-track { display: flex; width: max-content; animation: marq 32s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .m-item {
+      font-family: var(--serif); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+      font-weight: 700; padding-right: 36px; white-space: nowrap; display: inline-flex; align-items: center; gap: 36px;
+    }
+    @keyframes marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ===== INTERACTIVE LITIGATION TIMELINE (ALL 4 INTERNSHIPS!) ===== */
+    .timeline {
+      position: relative; margin-top: 52px;
+      padding: 12px 0;
+    }
+    .tl-spine {
+      position: absolute; left: 50%; top: 0; bottom: 0; width: 1px;
+      background: var(--border-soft); transform: translateX(-50%);
+    }
+    .tl-spine-fill {
+      position: absolute; left: 50%; top: 0; width: 2px; height: 0%;
+      background: linear-gradient(180deg, var(--brass), var(--brass-bright));
+      transform: translateX(-50%); box-shadow: 0 0 12px var(--brass);
+      transition: height 0.12s linear;
+    }
+    @media (max-width: 860px) {
+      .tl-spine, .tl-spine-fill { left: 16px; transform: none; }
+    }
+
+    .tl-row {
+      display: grid; grid-template-columns: 1fr 48px 1fr; align-items: start;
+      margin-bottom: 42px; position: relative;
+    }
+    @media (max-width: 860px) {
+      .tl-row { grid-template-columns: 36px 1fr; gap: 10px; }
+      .tl-spacer { display: none; }
+    }
+    .tl-node {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--brass);
+      margin: 26px auto 0; position: relative; z-index: 3;
+      box-shadow: 0 0 14px rgba(201,164,92,0.45);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+    .tl-row:hover .tl-node { transform: scale(1.35); background: var(--brass); }
+
+    .intern-card {
+      background: var(--surface); border: 1px solid var(--border-soft);
+      border-radius: 8px; overflow: hidden; box-shadow: var(--shadow);
+      transition: transform 0.35s cubic-bezier(.22,1,.36,1), border-color 0.3s ease;
+    }
+    .intern-card:hover { transform: translateY(-5px); border-color: var(--brass); }
+    .intern-media {
+      width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0D0C0F; position: relative;
+    }
+    .intern-media img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center;
+      transition: transform 0.6s ease;
+    }
+    .intern-card:hover .intern-media img { transform: scale(1.06); }
+    .intern-tag {
+      position: absolute; top: 12px; left: 12px;
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase;
+      background: rgba(7, 20, 16, 0.88); color: var(--brass-bright);
+      border: 1px solid var(--border); padding: 4px 10px; border-radius: 3px;
+    }
+    .intern-body { padding: 22px 24px 24px; }
+    .intern-date { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; color: var(--brass); text-transform: uppercase; }
+    .intern-title { font-family: var(--display); font-size: 1.65rem; font-weight: 600; line-height: 1.15; margin: 6px 0 4px; }
+    .intern-org { font-size: 13px; color: var(--muted); font-weight: 500; margin-bottom: 14px; }
+    .intern-list { list-style: none; display: grid; gap: 8px; }
+    .intern-list li {
+      font-size: 13px; color: var(--text); opacity: 0.88; padding-left: 18px; position: relative; line-height: 1.5;
+    }
+    .intern-list li::before { content: '§'; position: absolute; left: 0; color: var(--brass); font-weight: 600; }
+
+    /* ===== ADVOCACY, MUN & GALLERY (ZERO BAD CROPS!) ===== */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 32px; }
+    .f-chip {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 8px 16px; border-radius: 4px; border: 1px solid var(--border-soft);
+      background: transparent; color: var(--muted); cursor: pointer; transition: all 0.25s ease;
+    }
+    .f-chip:hover { border-color: var(--brass); color: var(--text); }
+    .f-chip.active { background: var(--brass); border-color: var(--brass); color: #0A0A0C; font-weight: 600; }
+    html.parchment .f-chip.active { color: #FFF; }
+
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 22px;
+    }
+    .g-card {
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 8px;
+      overflow: hidden; box-shadow: var(--shadow);
+      display: flex; flex-direction: column;
+      transition: transform 0.35s cubic-bezier(.22,1,.36,1), border-color 0.3s ease;
+      cursor: pointer;
+    }
+    .g-card:hover { transform: translateY(-6px); border-color: var(--brass); }
+    /* Use smart uncropped framing: landscape stays 16/10, portrait stays 4/5 with contain option */
+    .g-media {
+      width: 100%; background: #0D0C0F; overflow: hidden; position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .g-media.land { aspect-ratio: 3 / 2; }
+    .g-media.port { aspect-ratio: 4 / 5; }
+    .g-media img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 15%;
+      transition: transform 0.6s ease; display: block;
+    }
+    .g-card:hover .g-media img { transform: scale(1.05); }
+    .g-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .g-cat { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); }
+    .g-title { font-family: var(--display); font-size: 1.48rem; font-weight: 600; line-height: 1.15; margin-top: 4px; }
+    .g-desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    /* ===== CREDENTIALS, SKILLS & LEGAL MAXIMS ===== */
+    .skills-layout {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(24px, 4vw, 52px); margin-top: 42px;
+    }
+    @media (max-width: 880px) { .skills-layout { grid-template-columns: 1fr; } }
+
+    .bar-item { margin-bottom: 18px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; font-weight: 500; }
+    .bar-head span:last-child { font-family: var(--mono); font-size: 10.5px; color: var(--brass); }
+    .bar-track { height: 5px; background: var(--border-soft); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--brass), var(--brass-bright)); transition: width 1.1s cubic-bezier(.22,1,.36,1); }
+
+    .cred-stack { display: grid; gap: 14px; }
+    .cred-card {
+      padding: 20px 22px; border: 1px solid var(--border-soft); border-left: 3px solid var(--brass);
+      background: var(--surface); border-radius: 0 8px 8px 0;
+    }
+    .cred-yr { font-family: var(--mono); font-size: 10px; color: var(--brass); letter-spacing: 0.14em; text-transform: uppercase; }
+    .cred-title { font-family: var(--display); font-size: 1.45rem; font-weight: 600; margin: 4px 0 2px; }
+    .cred-sub { font-size: 13px; color: var(--muted); }
+
+    .quote-banner {
+      margin-top: 52px; padding: clamp(28px, 4vw, 48px);
+      border: 1px solid var(--border); border-radius: 8px;
+      background: linear-gradient(135deg, var(--surface), var(--bg));
+      text-align: center;
+    }
+    .quote-text {
+      font-family: var(--display); font-style: italic;
+      font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.3; max-width: 780px; margin: 0 auto;
+    }
+    .quote-author {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--brass); margin-top: 14px;
+    }
+
+    /* ===== CONTACT & ADVOCATE CARD ===== */
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px); margin-top: 40px;
+    }
+    @media (max-width: 820px) { .contact-grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: clamp(24px, 3vw, 34px); box-shadow: var(--shadow);
+    }
+    .c-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 15px 0; border-bottom: 1px solid var(--border-soft); flex-wrap: wrap;
+    }
+    .c-item:last-child { border-bottom: none; }
+    .c-lbl { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+    .c-val { font-size: 14.5px; font-weight: 500; margin-top: 3px; word-break: break-all; }
+
+    .f-group { margin-bottom: 14px; }
+    .f-group label { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .f-group input, .f-group textarea {
+      width: 100%; padding: 11px 14px; border-radius: 4px;
+      border: 1px solid var(--border-soft); background: var(--bg); color: var(--text);
+      font-family: var(--sans); font-size: 13.5px;
+    }
+    .f-group input:focus, .f-group textarea:focus { outline: none; border-color: var(--brass); }
+
+    footer {
+      padding: 28px 0 42px; border-top: 1px solid var(--border-soft);
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+    }
+    .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 600;
+      background: rgba(4, 10, 8, 0.86); backdrop-filter: blur(12px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      width: min(760px, 100%); max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--brass); border-radius: 8px;
+      position: relative; box-shadow: 0 36px 90px rgba(0,0,0,0.8);
+    }
+    .modal-img-wrap { width: 100%; max-height: 400px; background: #0D0C0F; display: flex; justify-content: center; overflow: hidden; }
+    .modal-img-wrap img { max-width: 100%; max-height: 400px; object-fit: contain; display: block; }
+    .modal-close {
+      position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--brass); background: rgba(7,20,16,0.85); color: var(--ivory); font-size: 18px; cursor: pointer;
+    }
+
+    #toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: var(--surface); border: 1px solid var(--brass); color: var(--text);
+      padding: 10px 20px; border-radius: 4px; font-family: var(--mono); font-size: 11px;
+      z-index: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Diverse scroll reveals */
+    .rev-up { opacity: 0; transform: translateY(34px); transition: all 0.75s cubic-bezier(.22,1,.36,1); }
+    .rev-left { opacity: 0; transform: translateX(-44px); transition: all 0.8s cubic-bezier(.22,1,.36,1); }
+    .rev-right { opacity: 0; transform: translateX(44px); transition: all 0.8s cubic-bezier(.22,1,.36,1); }
+    .rev-up.in, .rev-left.in, .rev-right.in { opacity: 1; transform: translate(0, 0); }
+    @media (max-width: 860px) {
+      .rev-left, .rev-right { transform: translateY(28px); }
+    }
+    @media print {
+      #curtain-loader, header.nav, #progressLine, .marquee, #toast, .modal-bg { display: none !important; }
+      html, body { background: #fff !important; color: #000 !important; }
+    }
+
+    /* ===== SCROLL-DRIVEN 3D SPLINE CHAMBER CORRIDOR ===== */
+    #spline-showcase {
+      position: relative;
+      height: 360vh;
+      background: #070709;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    html.parchment #spline-showcase {
+      background: #EAE5DC;
+    }
+    .spline-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1150px;
+    }
+    #splineCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .spline-hud-top {
+      position: absolute;
+      top: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brass-bright);
+      background: rgba(10, 10, 12, 0.78);
+      border: 1px solid var(--border);
+      padding: 6px 16px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      white-space: nowrap;
+    }
+    .spline-camera {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+    .sp-card {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: min(760px, 88vw);
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 32px 85px rgba(0,0,0,0.72);
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+    .sp-card.live { pointer-events: auto; }
+    .sp-media {
+      aspect-ratio: 4 / 3;
+      background: #0B0B0E;
+      overflow: hidden;
+    }
+    .sp-media img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center 18%;
+      display: block;
+    }
+    .sp-body {
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+    .sp-kicker {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+    .sp-title {
+      font-family: var(--display);
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      font-weight: 600;
+      line-height: 1.1;
+    }
+    .sp-text {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .spline-dots {
+      position: absolute;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 20;
+    }
+    .sp-dot {
+      width: 8px; height: 8px; border-radius: 99px;
+      background: rgba(197, 160, 89, 0.3);
+      transition: all 0.3s ease;
+    }
+    .sp-dot.active {
+      width: 28px;
+      background: var(--brass);
+    }
+    @media (max-width: 680px) {
+      .sp-card { grid-template-columns: 1fr; }
+      .sp-media { aspect-ratio: 16 / 9; }
+      .sp-body { padding: 16px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Split-Curtain Legal Preloader -->
+  <div id="curtain-loader">
+    <div class="curtain left"></div>
+    <div class="curtain right"></div>
+    <div class="loader-seal">
+      <div class="seal-ring">SR</div>
+      <div style="font-family:var(--serif);font-size:13px;letter-spacing:0.2em;color:#F5EFE2;">SHUBHAM RAJ</div>
+      <div style="font-family:var(--display);font-style:italic;font-size:14px;color:#C9A45C;margin-top:4px;">Fiat justitia ruat caelum</div>
+    </div>
+  </div>
+
+  <div id="progressLine"></div>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="brand">
+        <div class="brand-crest">SR</div>
+        <div>
+          <div class="brand-title">Shubham Raj</div>
+          <div class="brand-sub">Law &amp; Litigation</div>
+        </div>
+      </a>
+      <nav class="links">
+        <a href="#internships" class="active">Internships</a>
+        <a href="#advocacy">Advocacy</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Chambers</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle">Court White</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section id="hero">
+      <div class="container hero-grid">
+        <div class="rev-left in">
+          <div class="hero-maxim">“Satyameva Jayate · Truth Alone Triumphs”</div>
+          <h1 class="hero-title">
+            Shubham Raj
+            <em>Advocate in the Making</em>
+          </h1>
+          <p class="hero-sub">
+            B.A. LL.B. (Hons.) scholar at the <strong>Faculty of Law, University of Allahabad (2024–2029)</strong>. Trained across <strong>four litigation chambers</strong> spanning the <strong>Delhi High Court, Tis Hazari Courts, NCLAT, Consumer Forums, and DRT</strong> — uniting courtroom precision with parliamentary advocacy.
+          </p>
+          <div class="hero-ctas">
+            <a href="#internships" class="btn-brass">Explore All 4 Internships ↓</a>
+            <a href="https://www.linkedin.com/in/shubham-raj-verma-060a69342?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="btn-outline">LinkedIn ↗</a>
+          </div>
+          <div class="hero-stats">
+            <div><div class="h-stat-num" data-count="4" data-pad="2">04</div><div class="h-stat-lbl">Internships</div></div>
+            <div><div class="h-stat-num" data-count="3" data-suffix="+" data-pad="2">03+</div><div class="h-stat-lbl">MUN Chairships</div></div>
+            <div><div class="h-stat-num" data-count="2" data-pad="2">02</div><div class="h-stat-lbl">Languages</div></div>
+            <div><div class="h-stat-num" data-count="2029" data-pad="4">2029</div><div class="h-stat-lbl">LL.B. Cohort</div></div>
+          </div>
+        </div>
+
+        <div class="hero-visual rev-right in">
+          <div class="portrait-card" id="tiltCard">
+            <div class="portrait-img-box">
+              <img src="assets/courtroom_dais.jpg" alt="Shubham Raj at the courtroom dais with Lady Justice and Constitution bust" />
+            </div>
+            <div class="portrait-footer">
+              <span><strong>UoA</strong> · National Moot Panel</span>
+              <span>Delhi NCR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MARQUEE ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+
+    <!-- ===== SCROLL-DRIVEN 3D SPLINE CHAMBER SHOWCASE ===== -->
+    <section id="spline-showcase" aria-label="Scroll-driven 3D Chambers Corridor">
+      <div class="spline-sticky">
+        <canvas id="splineCanvas" aria-hidden="true"></canvas>
+        <div class="spline-hud-top" id="splineHud">§ 3D SPLINE CORRIDOR · 00%</div>
+        <div class="spline-camera" id="splineCamera">
+          <div class="sp-card" data-sp="0">
+            <div class="sp-media"><img src="assets/arch_courthouse.jpg" alt="Delhi High Court" /></div>
+            <div class="sp-body">
+              <div class="sp-kicker">§ 01 · Delhi High Court · Jan–Feb 2026</div>
+              <h3 class="sp-title">Chamber of Adv. Bijay Mohan Goswami</h3>
+              <p class="sp-text">Commercial suit filings, written statements, pleadings, evidence affidavits &amp; DRT loan recovery documentation.</p>
+            </div>
+          </div>
+          <div class="sp-card" data-sp="1">
+            <div class="sp-media"><img src="assets/arch_corporate.jpg" alt="Legal Scriptures" /></div>
+            <div class="sp-body">
+              <div class="sp-kicker">§ 02 · Corporate &amp; Tenders · Sept–Oct 2025</div>
+              <h3 class="sp-title">Legal Scriptures, Delhi</h3>
+              <p class="sp-text">High Court procedural research, daily court reporting, government tenders, and corporate compliance strategy.</p>
+            </div>
+          </div>
+          <div class="sp-card" data-sp="2">
+            <div class="sp-media"><img src="assets/arch_scales.jpg" alt="Tis Hazari Courts" /></div>
+            <div class="sp-body">
+              <div class="sp-kicker">§ 03 · Tis Hazari Courts · May–July 2025</div>
+              <h3 class="sp-title">Trials, NI Act &amp; Banking LSRs</h3>
+              <p class="sp-text">Chambers of Adv. Pankaj &amp; Adv. Anil Kumar Singh — LSRs for banks, client counselling, property &amp; bank guarantee disputes.</p>
+            </div>
+          </div>
+          <div class="sp-card" data-sp="3">
+            <div class="sp-media"><img src="assets/trophy.jpg" alt="Best Representative Trophy" /></div>
+            <div class="sp-body">
+              <div class="sp-kicker">§ 04 · Advocacy Honours · 2024–2026</div>
+              <h3 class="sp-title">MUN Chairships &amp; Youth Parliaments</h3>
+              <p class="sp-text">UNHRC, MNNIT &amp; DPS Allahabad MUN Chair · Judge at APS Prayagraj · Contributor at VIDHIK कुंभ 2025.</p>
+            </div>
+          </div>
+        </div>
+        <div class="spline-dots" id="splineDots">
+          <span class="sp-dot active"></span>
+          <span class="sp-dot"></span>
+          <span class="sp-dot"></span>
+          <span class="sp-dot"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ALL 4 LEGAL INTERNSHIPS (ALTERNATING TIMELINE) ===== -->
+    <section id="internships" class="band alt">
+      <div class="container">
+        <div class="rev-up">
+          <div class="sec-eyebrow">Legal Internship Experience</div>
+          <h2 class="sec-heading">Four Litigation <em>Chambers</em></h2>
+          <p class="sec-lead">Complete chamber-by-chamber record covering commercial suits, civil trials, DRT recovery, NI Act complaints, Legal Scrutiny Reports (LSRs), and government tenders.</p>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <div class="tl-spine"></div>
+          <div class="tl-spine-fill" id="spineFill"></div>
+
+          <!-- Internship 1 -->
+          <div class="tl-row">
+            <div class="intern-card rev-left">
+              <div class="intern-media">
+                <span class="intern-tag">01 · Delhi High Court</span>
+                <img src="assets/arch_courthouse.jpg" alt="Delhi High Court inspiration architecture" />
+              </div>
+              <div class="intern-body">
+                <div class="intern-date">Jan – Feb 2026</div>
+                <h3 class="intern-title">Chamber of Adv. Bijay Mohan Goswami</h3>
+                <div class="intern-org">Legal Intern · Delhi High Court</div>
+                <ul class="intern-list">
+                  <li>Assisted in commercial suit filings and civil litigation matters before the Delhi High Court.</li>
+                  <li>Drafted and reviewed written statements, pleadings, and applications.</li>
+                  <li>Worked on preparation of evidence, affidavits, and supporting documents.</li>
+                  <li>Gained exposure to DRT proceedings and bank loan recovery matters, including documentation and case preparation.</li>
+                  <li>Observed High Court hearings and assisted in briefing seniors on case developments.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="tl-node"></div>
+            <div class="tl-spacer"></div>
+          </div>
+
+          <!-- Internship 2 -->
+          <div class="tl-row">
+            <div class="tl-spacer"></div>
+            <div class="tl-node"></div>
+            <div class="intern-card rev-right">
+              <div class="intern-media">
+                <span class="intern-tag">02 · Compliance &amp; Research</span>
+                <img src="assets/arch_corporate.jpg" alt="Corporate and legal compliance architecture" />
+              </div>
+              <div class="intern-body">
+                <div class="intern-date">Sept – Oct 2025</div>
+                <h3 class="intern-title">Legal Scriptures</h3>
+                <div class="intern-org">Legal Intern · Delhi</div>
+                <ul class="intern-list">
+                  <li>Conducted legal research on High Court matters involving civil and procedural issues.</li>
+                  <li>Assisted in drafting applications, research notes, and legal documents.</li>
+                  <li>Observed High Court proceedings and prepared detailed daily reports.</li>
+                  <li>Researched government tenders, corporate policies, and internal company frameworks to support legal research, compliance analysis, and case strategy formulation.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Internship 3 -->
+          <div class="tl-row">
+            <div class="intern-card rev-left">
+              <div class="intern-media">
+                <span class="intern-tag">03 · Tis Hazari Courts</span>
+                <img src="assets/arch_library.jpg" alt="Law library representing civil trial preparation" />
+              </div>
+              <div class="intern-body">
+                <div class="intern-date">June – July 2025</div>
+                <h3 class="intern-title">Chamber of Adv. Pankaj</h3>
+                <div class="intern-org">Legal Intern · Tis Hazari Courts</div>
+                <ul class="intern-list">
+                  <li>Assisted in client counselling sessions and preparation of case briefs.</li>
+                  <li>Observed civil court trials and procedures on a daily basis.</li>
+                  <li>Worked on drafting and research related to property disputes and banking issues.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="tl-node"></div>
+            <div class="tl-spacer"></div>
+          </div>
+
+          <!-- Internship 4 -->
+          <div class="tl-row" style="margin-bottom:0;">
+            <div class="tl-spacer"></div>
+            <div class="tl-node"></div>
+            <div class="intern-card rev-right">
+              <div class="intern-media">
+                <span class="intern-tag">04 · Banking &amp; LSRs</span>
+                <img src="assets/arch_scales.jpg" alt="Brass scales of justice and law books" />
+              </div>
+              <div class="intern-body">
+                <div class="intern-date">May – June 2025</div>
+                <h3 class="intern-title">Chamber of Adv. Anil Kumar Singh</h3>
+                <div class="intern-org">Legal Intern · Tis Hazari Courts</div>
+                <ul class="intern-list">
+                  <li>Worked on cases related to the Negotiable Instruments Act, bank guarantee disputes, and property matters.</li>
+                  <li>Drafted Legal Scrutiny Reports (LSRs) for banks and assisted in drafting notices and complaints.</li>
+                  <li>Prepared case summaries and organised documentation for court hearings.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ADVOCACY, MUN, POLICY & PERSONAL GALLERY (UNCROPPED!) ===== -->
+    <section id="advocacy" class="band">
+      <div class="container">
+        <div class="rev-up">
+          <div class="sec-eyebrow">Leadership, Moots &amp; Beyond the Brief</div>
+          <h2 class="sec-heading">Advocacy &amp; <em>Distinctions</em></h2>
+          <p class="sec-lead">Click any card to inspect the full photo (uncropped) and detailed record.</p>
+        </div>
+
+        <div class="filter-bar" id="filterBar">
+          <button class="f-chip active" data-cat="All">All (6)</button>
+          <button class="f-chip" data-cat="Advocacy">Moot &amp; MUN</button>
+          <button class="f-chip" data-cat="Policy">Policy &amp; Media</button>
+          <button class="f-chip" data-cat="Personal">Beyond the Brief</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS, EDUCATION & LEGAL MAXIM BANNER ===== -->
+    <section id="credentials" class="band alt">
+      <div class="container">
+        <div class="rev-up">
+          <div class="sec-eyebrow">Academic &amp; Technical Foundation</div>
+          <h2 class="sec-heading">Skills &amp; <em>Credentials</em></h2>
+        </div>
+
+        <div class="skills-layout">
+          <div class="rev-left" id="barsWrap">
+            <div class="bar-item">
+              <div class="bar-head"><span>Legal Research (Manupatra &amp; SCC Online)</span><span>Core Strength</span></div>
+              <div class="bar-track"><div class="bar-fill" data-w="94"></div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-head"><span>Civil &amp; Commercial Litigation Drafting</span><span>High Court &amp; District</span></div>
+              <div class="bar-track"><div class="bar-fill" data-w="90"></div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-head"><span>Banking, DRT Recovery &amp; LSRs</span><span>NI Act &amp; Guarantees</span></div>
+              <div class="bar-track"><div class="bar-fill" data-w="88"></div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-head"><span>Written Submissions &amp; Argument Notes</span><span>Case Briefs</span></div>
+              <div class="bar-track"><div class="bar-fill" data-w="92"></div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-head"><span>Client Counselling &amp; Trial Documentation</span><span>Daily Reporting</span></div>
+              <div class="bar-track"><div class="bar-fill" data-w="86"></div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-head"><span>AI Legal Research &amp; MS Office Suite</span><span>Modern Workflow</span></div>
+              <div class="bar-track"><div class="bar-fill" data-w="90"></div></div>
+            </div>
+          </div>
+
+          <div class="cred-stack rev-right">
+            <div class="cred-card">
+              <div class="cred-yr">2024 – 2029 · Current</div>
+              <div class="cred-title">B.A. LL.B. (Hons.)</div>
+              <div class="cred-sub">Faculty of Law, University of Allahabad · National Panel Member, Moot Court Society · Editorial &amp; Abhyusheel Debating Societies</div>
+            </div>
+            <div class="cred-card">
+              <div class="cred-yr">Class XII (PCM) · CBSE · 76%</div>
+              <div class="cred-title">Gaurs International School, Noida</div>
+              <div class="cred-sub">Gold Medal, School Sports Day (Chess, Badminton, Football, Weight Training)</div>
+            </div>
+            <div class="cred-card">
+              <div class="cred-yr">Class X · CBSE · 87%</div>
+              <div class="cred-title">St. Arnold Hr. Sec. School, Indore</div>
+              <div class="cred-sub">Strong foundation in analytical studies, debate &amp; stage communication</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-banner rev-up">
+          <p class="quote-text">“Constitution is not a mere lawyers’ document, it is a vehicle of Life, and its spirit is always the spirit of Age.”</p>
+          <div class="quote-author">— Dr. B.R. Ambedkar · Architect of the Constitution of India</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="band">
+      <div class="container">
+        <div class="rev-up">
+          <div class="sec-eyebrow">Correspondence</div>
+          <h2 class="sec-heading">Connect with <em>Chambers</em></h2>
+          <p class="sec-lead">Open to litigation internships, corporate legal research, and collaborative drafting opportunities across Delhi NCR.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="panel rev-left">
+            <div class="c-item">
+              <div><div class="c-lbl">Email</div><div class="c-val">shubhamrajverma66@gmail.com</div></div>
+              <button class="btn-outline" id="copyBtn" style="padding:8px 14px;">Copy</button>
+            </div>
+            <div class="c-item">
+              <div><div class="c-lbl">LinkedIn</div><div class="c-val">Shubham Raj Verma</div></div>
+              <a class="btn-brass" style="padding:8px 16px;" href="https://www.linkedin.com/in/shubham-raj-verma-060a69342?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            </div>
+            <div class="c-item">
+              <div><div class="c-lbl">Base Location</div><div class="c-val">Greater Noida West / Delhi NCR, India</div></div>
+            </div>
+            <div class="c-item">
+              <div><div class="c-lbl">Languages</div><div class="c-val">English · Hindi</div></div>
+              <button class="btn-outline" id="printBtn" style="padding:8px 14px;">Print Brief</button>
+            </div>
+          </div>
+
+          <form class="panel rev-right" id="contactForm">
+            <div class="f-group">
+              <label for="senderName">Your Name / Chamber</label>
+              <input id="senderName" type="text" placeholder="Adv. / Law Firm / Recruiter" required />
+            </div>
+            <div class="f-group">
+              <label for="senderEmail">Email Address</label>
+              <input id="senderEmail" type="email" placeholder="name@chambers.in" required />
+            </div>
+            <div class="f-group">
+              <label for="senderMsg">Message / Opportunity</label>
+              <textarea id="senderMsg" rows="4" placeholder="Internship window, research brief, or chamber inquiry..." required></textarea>
+            </div>
+            <button type="submit" class="btn-brass" style="width:100%;">Prepare Email Dispatch →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <span>© 2026 Shubham Raj · B.A. LL.B. (Hons.), University of Allahabad</span>
+      <span>Audi alteram partem · Greater Noida West / Delhi NCR</span>
+    </div>
+  </footer>
+
+  <!-- Full-View Modal (Uncropped Image!) -->
+  <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose">×</button>
+      <div class="modal-img-wrap"><img id="mImg" src="" alt="" /></div>
+      <div style="padding:24px 28px 28px;">
+        <div id="mCat" style="font-family:var(--mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--brass);"></div>
+        <h3 id="mTitle" style="font-family:var(--display);font-size:2rem;margin:6px 0 4px;"></h3>
+        <div id="mSub" style="font-size:13px;color:var(--muted);margin-bottom:14px;"></div>
+        <ul id="mBullets" class="intern-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    // Preloader open
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('curtain-loader').classList.add('open'), 850);
+    });
+    setTimeout(() => document.getElementById('curtain-loader').classList.add('open'), 1800);
+
+    // Theme Toggle (Emerald Dark ↔ Archival Ivory Parchment)
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const isP = document.documentElement.classList.toggle('parchment');
+      themeToggle.textContent = isP ? 'Chambers Dark' : 'Court White';
+    });
+
+    // Marquee
+    const marqItems = [
+      'Delhi High Court', 'Tis Hazari Courts', 'DRT & Loan Recovery',
+      'Commercial Suit Filing', 'Legal Scrutiny Reports', 'NI Act Disputes',
+      'MUN Chairperson', 'VIDHIK कुंभ 2025', 'University of Allahabad'
+    ];
+    const mHtml = marqItems.map(x => `<span class="m-item">${x}<span>✦</span></span>`).join('');
+    document.getElementById('marqueeTrack').innerHTML = mHtml + mHtml;
+
+    // 3D Tilt on Hero Portrait
+    const tiltCard = document.getElementById('tiltCard');
+    if (tiltCard) {
+      tiltCard.addEventListener('mousemove', e => {
+        const r = tiltCard.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        tiltCard.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 9}deg)`;
+      });
+      tiltCard.addEventListener('mouseleave', () => { tiltCard.style.transform = 'rotateY(0) rotateX(0)'; });
+    }
+
+    // Gallery Records — ONLY his 6 approved photos with exact aspect ratios!
+    const RECORDS = [
+      {
+        cat: 'Advocacy', ratio: 'port',
+        tag: 'Courtroom & Moot Panel',
+        title: 'Moot Court Society & Debating',
+        sub: 'Faculty of Law, University of Allahabad',
+        img: 'assets/courtroom_dais.jpg',
+        desc: 'National Panel Member of the Moot Court Society and Usher at the National Moot Court Competition.',
+        bullets: [
+          'Member, National Panel of the Moot Court Society, University of Allahabad.',
+          'Usher, National Moot Court Competition, Faculty of Law, University of Allahabad.',
+          'Member, Newsletter Editorial Society & Abhyusheel Debating Society.'
+        ]
+      },
+      {
+        cat: 'Advocacy', ratio: 'land',
+        tag: 'Honours & Awards',
+        title: 'Best Representative & MUN Wins',
+        sub: 'Youth Parliaments & MUN Circuit',
+        img: 'assets/trophy.jpg',
+        desc: 'Consistent wins across Youth Parliaments and Model UNs alongside UNHRC, MNNIT & DPS Allahabad chairships.',
+        bullets: [
+          'Won multiple Youth Parliaments and Model UNs recognizing drafting & oratory.',
+          'Chairperson: UNHRC Committee, MUN MNNIT, and MUN DPS Allahabad.',
+          'Judged a Model United Nations conference at Army Public School, Prayagraj.'
+        ]
+      },
+      {
+        cat: 'Policy', ratio: 'port',
+        tag: 'Policy & Legal Media',
+        title: 'AIPPM, VIDHIK कुंभ & Initiatives',
+        sub: 'Legal Chariot · Shankh Initiatives · Yuva Manthan',
+        img: 'assets/aippm_committee.jpg',
+        desc: 'Policy notes for dignitary outreach at VIDHIK कुंभ 2025, editorial content for Legal Chariot & Shankh, and AIPPM debates.',
+        bullets: [
+          'Contributor, VIDHIK कुंभ Youth Convention 2025 — prepared policy notes and dignitary outreach briefs.',
+          'Managed content for the Legal Chariot and Shankh Initiatives.',
+          'Political Advisor, Yuva Manthan, BBS Institute.'
+        ]
+      },
+      {
+        cat: 'Personal', ratio: 'port',
+        tag: 'Beyond the Brief',
+        title: 'Poetry, Shayari & Philosophy',
+        sub: 'Literature & Intellectual Traditions',
+        img: 'assets/lifestyle_fountain.jpg',
+        desc: 'Writing Hindi/Urdu poetry and shayari while exploring philosophy and intellectual traditions.',
+        bullets: [
+          'Poetry & shayari writing centered on reflection, ethics, and society.',
+          'Deep interest in philosophy and classical legal traditions.',
+          'Balances statutory discipline with expressive narrative clarity.'
+        ]
+      },
+      {
+        cat: 'Personal', ratio: 'port',
+        tag: 'Athletics & Strategy',
+        title: 'Sports & Tactical Discipline',
+        sub: 'Gold Medal — School Sports Day',
+        img: 'assets/lifestyle_garden.jpg',
+        desc: 'Active in chess, badminton, football, and weight training — building patience and resilience.',
+        bullets: [
+          'Gold Medal winner, School Sports Day.',
+          'Regular practitioner of chess, badminton, football, and weight training.',
+          'Channels competitive focus into litigation research and preparation.'
+        ]
+      },
+      {
+        cat: 'Personal', ratio: 'port',
+        tag: 'Forward Vision',
+        title: 'Perspective & Horizon',
+        sub: 'Greater Noida West / Delhi NCR',
+        img: 'assets/lifestyle_hills.jpg',
+        desc: 'Committed to building a strong, ethical litigation practice rooted in rigorous research and clarity.',
+        bullets: [
+          'Focused on Civil, Commercial, Banking & DRT Dispute Resolution.',
+          'Fluent in English & Hindi with modern AI-assisted drafting skills.'
+        ]
+      }
+    ];
+
+    const gGrid = document.getElementById('galleryGrid');
+    function renderGallery(cat) {
+      const list = cat === 'All' ? RECORDS : RECORDS.filter(r => r.cat === cat);
+      gGrid.innerHTML = list.map(r => {
+        const idx = RECORDS.indexOf(r);
+        return `
+          <article class="g-card rev-up in" data-i="${idx}">
+            <div class="g-media ${r.ratio}"><img src="${r.img}" alt="${r.title}" /></div>
+            <div class="g-body">
+              <div>
+                <div class="g-cat">${r.tag}</div>
+                <h3 class="g-title">${r.title}</h3>
+                <p class="g-desc" style="margin-top:6px;">${r.desc}</p>
+              </div>
+              <div style="font-family:var(--mono);font-size:10px;color:var(--brass);letter-spacing:0.12em;text-transform:uppercase;padding-top:10px;border-top:1px solid var(--border-soft);">View Full Photo &amp; Details ↗</div>
+            </div>
+          </article>`;
+      }).join('');
+      gGrid.querySelectorAll('.g-card').forEach(c => c.addEventListener('click', () => openModal(+c.dataset.i)));
+    }
+    renderGallery('All');
+
+    document.querySelectorAll('#filterBar .f-chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        document.querySelectorAll('#filterBar .f-chip').forEach(b => b.classList.toggle('active', b === ch));
+        renderGallery(ch.dataset.cat);
+      });
+    });
+
+    // Modal
+    const modalBg = document.getElementById('modalBg');
+    function openModal(i) {
+      const r = RECORDS[i];
+      document.getElementById('mImg').src = r.img;
+      document.getElementById('mCat').textContent = r.tag;
+      document.getElementById('mTitle').textContent = r.title;
+      document.getElementById('mSub').textContent = r.sub;
+      document.getElementById('mBullets').innerHTML = r.bullets.map(b => `<li>${b}</li>`).join('');
+      modalBg.classList.add('open');
+    }
+    document.getElementById('modalClose').addEventListener('click', () => modalBg.classList.remove('open'));
+    modalBg.addEventListener('click', e => { if (e.target === modalBg) modalBg.classList.remove('open'); });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') modalBg.classList.remove('open'); });
+
+    // Scroll effects: top progress + timeline spine draw + nav highlight
+    const progressLine = document.getElementById('progressLine');
+    const spineFill = document.getElementById('spineFill');
+    const timeline = document.getElementById('timeline');
+    const navLinks = document.querySelectorAll('nav.links a');
+
+    window.addEventListener('scroll', () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      progressLine.style.width = (docH > 0 ? (window.scrollY / docH) * 100 : 0) + '%';
+
+      const rect = timeline.getBoundingClientRect();
+      const winH = window.innerHeight;
+      const pct = Math.max(0, Math.min(1, (winH * 0.65 - rect.top) / Math.max(1, rect.height)));
+      spineFill.style.height = (pct * 100) + '%';
+
+      let cur = 'internships';
+      ['internships', 'advocacy', 'credentials', 'contact'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 200) cur = id;
+      });
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+    }, { passive: true });
+
+    // Intersection observers for reveals & animated skill bars
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in'); });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.rev-up, .rev-left, .rev-right').forEach(el => obs.observe(el));
+
+    const barObs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        en.target.querySelectorAll('.bar-fill').forEach(f => f.style.width = f.dataset.w + '%');
+        barObs.unobserve(en.target);
+      });
+    }, { threshold: 0.25 });
+    barObs.observe(document.getElementById('barsWrap'));
+
+    // Hero KPI counters
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const target = parseInt(el.dataset.count, 10);
+      const pad = parseInt(el.dataset.pad || '1', 10);
+      const suf = el.dataset.suffix || '';
+      const start = target > 100 ? 2010 : 0;
+      const t0 = performance.now();
+      (function step(now) {
+        const p = Math.min(1, (now - t0) / 1400);
+        const val = Math.round(start + (target - start) * (1 - Math.pow(1 - p, 3)));
+        el.textContent = String(val).padStart(pad, '0') + suf;
+        if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    });
+
+    // Toast, Copy Email, Contact Form, Print
+    let tt = null;
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const em = 'shubhamrajverma66@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(em).then(() => toast('Copied: ' + em)).catch(() => fallback(em));
+      } else fallback(em);
+    });
+    function fallback(v) {
+      const ta = document.createElement('textarea'); ta.value = v; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('Copied: ' + v); } catch (e) { toast(v); }
+      document.body.removeChild(ta);
+    }
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const n = document.getElementById('senderName').value.trim();
+      const em = document.getElementById('senderEmail').value.trim();
+      const m = document.getElementById('senderMsg').value.trim();
+      toast('Opening mail client...');
+      setTimeout(() => {
+        window.open(`mailto:shubhamrajverma66@gmail.com?subject=${encodeURIComponent('Legal Inquiry — ' + n)}&body=${encodeURIComponent(`From: ${n} (${em})\n\n${m}`)}`, '_blank');
+      }, 360);
+    });
+
+    // ===== SCROLL-DRIVEN 3D SPLINE CAMERA (lerp = 0.08) =====
+    (function initSplineSection() {
+      const sec = document.getElementById('spline-showcase');
+      const canvas = document.getElementById('splineCanvas');
+      const ctx = canvas.getContext('2d');
+      const hud = document.getElementById('splineHud');
+      const cards = Array.from(document.querySelectorAll('.sp-card'));
+      const dots = Array.from(document.querySelectorAll('.sp-dot'));
+      let targetP = 0, smoothP = 0;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = canvas.clientWidth * dpr;
+        canvas.height = canvas.clientHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function updateTarget() {
+        const r = sec.getBoundingClientRect();
+        const total = Math.max(1, r.height - window.innerHeight);
+        targetP = Math.max(0, Math.min(1, -r.top / total));
+      }
+      window.addEventListener('scroll', updateTarget, { passive: true });
+      updateTarget();
+
+      function tick() {
+        smoothP += (targetP - smoothP) * 0.08;
+        const p = smoothP;
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        const isLight = document.documentElement.classList.contains('parchment');
+        ctx.clearRect(0, 0, w, h);
+
+        // Receding architectural courtroom frames
+        const cx = w / 2 + Math.sin(p * Math.PI * 2) * 28;
+        const cy = h / 2 + Math.cos(p * Math.PI * 2) * 14;
+        const off = (p * 10) % 1;
+        for (let i = 0; i < 12; i++) {
+          const d = (i + (1 - off)) / 12;
+          const sc = Math.pow(d, 2.2) * 1.45;
+          const rw = w * sc, rh = h * sc * 0.92;
+          const al = Math.sin(d * Math.PI) * (isLight ? 0.14 : 0.16);
+          ctx.strokeStyle = i % 3 === 0
+            ? (isLight ? `rgba(125,32,48,${al})` : `rgba(197,160,89,${al})`)
+            : (isLight ? `rgba(17,17,19,${al*0.65})` : `rgba(250,250,250,${al*0.5})`);
+          ctx.lineWidth = i % 3 === 0 ? 1.2 : 0.7;
+          ctx.strokeRect(cx - rw/2, cy - rh/2, rw, rh);
+        }
+
+        hud.textContent = `§ 3D SPLINE CORRIDOR · ${String(Math.round(p * 100)).padStart(2,'0')}%`;
+
+        // Move cards along fixed Z-axis spline
+        const count = cards.length;
+        const floatIdx = p * (count - 1);
+        let best = 0, bestOp = -1;
+        cards.forEach((c, i) => {
+          const diff = i - floatIdx;
+          const z = -diff * 620;
+          const x = Math.sin(diff * 1.1) * 90;
+          const ry = -diff * 8;
+          const op = Math.max(0, 1 - Math.abs(diff) * 1.18);
+          const sc = Math.max(0.6, 1 - Math.abs(diff) * 0.14);
+          c.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, 0, ${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+          c.style.opacity = op.toFixed(3);
+          c.style.zIndex = Math.round(op * 10);
+          c.classList.toggle('live', op > 0.55);
+          if (op > bestOp) { bestOp = op; best = i; }
+        });
+        dots.forEach((d, i) => d.classList.toggle('active', i === best));
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
